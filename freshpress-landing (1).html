@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshPress — On-Demand Ironing & Dry Cleaning</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy:#0D1B2A; --navy2:#152437; --steel:#1E3A5F;
+    --gold:#C9A84C; --gold2:#E8C97A; --cream:#F7F3EC;
+    --cream2:#EDE8DF; --white:#FFFFFF; --muted:#8A9BB0; --text:#1A2B3C;
+    --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family:var(--sans); background:var(--cream); color:var(--text); overflow-x:hidden; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1.2rem 5%; background:rgba(13,27,42,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,168,76,0.15); }
+  .logo { font-family:var(--serif); font-size:1.5rem; font-weight:700; color:var(--white); }
+  .logo span { color:var(--gold); }
+  .nav-links { display:flex; gap:2.5rem; align-items:center; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.88rem; letter-spacing:0.04em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold2); }
+  .nav-cta { background:var(--gold)!important; color:var(--navy)!important; padding:0.55rem 1.4rem; border-radius:4px; font-weight:500!important; }
+
+  /* HERO */
+  .hero { min-height:100vh; background:var(--navy); display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:7rem 5% 4rem; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 70% at 70% 50%,rgba(30,58,95,0.7) 0%,transparent 70%); }
+  .hero-left { position:relative; z-index:2; }
+  .hero-eyebrow { display:inline-flex; align-items:center; gap:0.6rem; background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.3); color:var(--gold2); font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:0.4rem 1rem; border-radius:2px; margin-bottom:2rem; animation:fadeUp 0.8s ease both; }
+  .hero-eyebrow::before { content:'●'; font-size:0.5rem; color:var(--gold); }
+  .hero h1 { font-family:var(--serif); font-size:clamp(2.6rem,5vw,4rem); font-weight:700; line-height:1.12; color:var(--white); margin-bottom:1.5rem; animation:fadeUp 0.8s 0.1s ease both; }
+  .hero h1 em { color:var(--gold); font-style:normal; }
+  .hero-desc { font-size:1.05rem; line-height:1.75; color:rgba(255,255,255,0.65); max-width:480px; margin-bottom:2.5rem; animation:fadeUp 0.8s 0.2s ease both; }
+  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.8s 0.3s ease both; }
+  .btn-primary { background:var(--gold); color:var(--navy); padding:0.9rem 2rem; border-radius:4px; font-family:var(--sans); font-size:0.95rem; font-weight:500; border:none; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; transition:background 0.2s,transform 0.15s; }
+  .btn-primary:hover { background:var(--gold2); transform:translateY(-2px); }
+  .btn-outline { background:transparent; color:var(--white); padding:0.9rem 2rem; border-radius:4px; font-family:var(--sans); font-size:0.95rem; border:1px solid rgba(255,255,255,0.25); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; transition:border-color 0.2s,transform 0.15s; }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+  .hero-stats { display:flex; gap:2.5rem; margin-top:3.5rem; animation:fadeUp 0.8s 0.4s ease both; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.08); }
+  .stat-number { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--gold); }
+  .stat-label { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:0.2rem; }
+
+  /* Hero card */
+  .hero-right { position:relative; z-index:2; display:flex; justify-content:center; align-items:center; animation:fadeIn 1.2s 0.3s ease both; }
+  .hero-visual { width:400px; background:var(--navy2); border:1px solid rgba(201,168,76,0.2); border-radius:12px; overflow:hidden; box-shadow:0 40px 80px rgba(0,0,0,0.5); }
+  .visual-top { background:var(--steel); padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1rem; border-bottom:1px solid rgba(201,168,76,0.1); }
+  .visual-avatar { width:40px; height:40px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:700; color:var(--navy); font-size:1rem; }
+  .visual-name { color:var(--white); font-size:0.9rem; font-weight:500; }
+  .visual-role { color:var(--muted); font-size:0.75rem; }
+  .visual-badge { margin-left:auto; background:rgba(201,168,76,0.15); color:var(--gold2); font-size:0.7rem; padding:0.3rem 0.7rem; border-radius:20px; border:1px solid rgba(201,168,76,0.3); }
+  .visual-body { padding:1.5rem; }
+
+  /* Vertical track steps */
+  .track-title { color:var(--muted); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:1rem; }
+  .prog-bar { height:3px; background:rgba(255,255,255,0.08); border-radius:2px; margin-bottom:1.2rem; overflow:hidden; }
+  .prog-fill { height:100%; background:var(--gold); border-radius:2px; width:60%; }
+  .vsteps { display:flex; flex-direction:column; }
+  .vstep { display:flex; gap:0.9rem; align-items:flex-start; }
+  .vstep-left { display:flex; flex-direction:column; align-items:center; width:28px; }
+  .vstep-dot { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; }
+  .vd-done { background:var(--gold); }
+  .vd-now { background:rgba(125,196,232,0.12); border:2px solid #7dc4e8; animation:pulseBlue 1.5s infinite; }
+  .vd-pending { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); filter:grayscale(1); opacity:0.45; }
+  .vstep-line { width:2px; flex:1; min-height:14px; margin:2px auto; }
+  .vl-done { background:var(--gold); }
+  .vl-pending { background:rgba(255,255,255,0.08); }
+  .vstep-info { padding-top:3px; padding-bottom:12px; flex:1; }
+  .vi-name { font-size:0.85rem; font-weight:500; color:var(--white); }
+  .vi-name.dim { color:rgba(255,255,255,0.3); }
+  .vi-time { font-size:0.7rem; color:var(--muted); margin-top:2px; }
+  .vi-live { font-size:0.7rem; color:#7dc4e8; margin-top:2px; }
+
+  @keyframes pulseBlue { 0%,100%{box-shadow:0 0 0 0 rgba(125,196,232,0.4);}50%{box-shadow:0 0 0 5px rgba(125,196,232,0);} }
+
+  /* SECTIONS */
+  .section { padding:6rem 5%; }
+  .section-label { font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem; }
+  .section-title { font-family:var(--serif); font-size:clamp(2rem,3.5vw,2.8rem); font-weight:700; color:var(--navy); line-height:1.2; max-width:560px; margin-bottom:1.2rem; }
+  .section-desc { font-size:1rem; color:#4A6070; line-height:1.75; max-width:520px; margin-bottom:3.5rem; }
+
+  /* HOW */
+  .how-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+  .step-block { background:var(--white); padding:2rem 1.8rem; position:relative; border:1px solid var(--cream2); transition:box-shadow 0.3s; }
+  .step-block:first-child { border-radius:8px 0 0 8px; }
+  .step-block:last-child { border-radius:0 8px 8px 0; }
+  .step-block:hover { box-shadow:0 8px 32px rgba(13,27,42,0.1); z-index:2; }
+  .step-num { font-family:var(--serif); font-size:4rem; font-weight:700; color:var(--cream2); line-height:1; margin-bottom:1.2rem; }
+  .step-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+  .step-name { font-family:var(--serif); font-size:1.15rem; font-weight:600; color:var(--navy); margin-bottom:0.6rem; }
+  .step-text { font-size:0.88rem; color:#5A7080; line-height:1.6; }
+  .step-conn { position:absolute; right:-12px; top:50%; transform:translateY(-50%); width:24px; height:24px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:3; color:var(--navy); font-size:0.7rem; }
+
+  /* SERVICES */
+  .services-section { background:var(--navy); padding:6rem 5%; position:relative; overflow:hidden; }
+  .services-section .section-title { color:var(--white); }
+  .services-section .section-desc { color:rgba(255,255,255,0.5); }
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .service-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:2rem; transition:border-color 0.3s,transform 0.2s; }
+  .service-card:hover { border-color:rgba(201,168,76,0.4); transform:translateY(-4px); }
+  .service-icon { font-size:2.2rem; margin-bottom:1.2rem; display:block; }
+  .service-name { font-family:var(--serif); font-size:1.2rem; font-weight:600; color:var(--white); margin-bottom:0.6rem; }
+  .service-desc { font-size:0.88rem; color:rgba(255,255,255,0.5); line-height:1.65; margin-bottom:1.2rem; }
+  .service-price { font-family:var(--serif); font-size:1.4rem; font-weight:600; color:var(--gold); }
+  .service-price span { font-family:var(--sans); font-size:0.8rem; color:var(--muted); font-weight:400; }
+
+  /* ── LIVE TRACKING SECTION ── */
+  .tracking-section { background:var(--navy2); padding:6rem 5%; }
+  .tracking-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; margin-top:3rem; }
+
+  .journey-box { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1.8rem; }
+  .j-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+  .j-order { color:var(--white); font-size:0.9rem; font-weight:500; }
+  .j-pct { color:var(--gold); font-size:0.85rem; font-weight:600; }
+  .j-progbar { height:4px; background:rgba(255,255,255,0.08); border-radius:2px; margin-bottom:1.8rem; overflow:hidden; }
+  .j-progfill { height:100%; background:var(--gold); border-radius:2px; transition:width 0.8s ease; }
+
+  .j-stages { display:flex; flex-direction:column; }
+  .j-stage { display:flex; gap:1rem; cursor:pointer; border-radius:8px; padding:0.7rem 0.8rem; margin:-0.1rem; transition:background 0.2s; }
+  .j-stage:hover { background:rgba(255,255,255,0.04); }
+  .j-stage.j-active { background:rgba(201,168,76,0.07); border:1px solid rgba(201,168,76,0.15); }
+  .j-lft { display:flex; flex-direction:column; align-items:center; width:32px; }
+  .j-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; transition:all 0.4s; }
+  .jd-done { background:var(--gold); }
+  .jd-now { background:rgba(125,196,232,0.1); border:2px solid #7dc4e8; animation:pulseBlue 1.5s infinite; }
+  .jd-soon { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); opacity:0.45; filter:grayscale(1); }
+  .j-ln { width:2px; flex:1; min-height:14px; margin:3px auto; transition:background 0.8s; }
+  .jln-done { background:var(--gold); }
+  .jln-empty { background:rgba(255,255,255,0.08); }
+  .j-rgt { flex:1; padding-top:4px; padding-bottom:8px; }
+  .j-name { font-size:0.88rem; font-weight:500; color:var(--white); transition:color 0.3s; }
+  .j-name.j-dim { color:rgba(255,255,255,0.3); }
+  .j-sub { font-size:0.75rem; color:var(--muted); line-height:1.5; margin-top:2px; }
+  .j-tm { font-size:0.7rem; color:var(--gold); margin-top:3px; }
+  .j-live-dot { font-size:0.7rem; color:#7dc4e8; margin-top:3px; }
+  .j-badge { display:inline-block; font-size:0.68rem; padding:0.15rem 0.6rem; border-radius:20px; margin-top:4px; }
+  .jb-done { background:rgba(201,168,76,0.15); color:var(--gold2); border:1px solid rgba(201,168,76,0.2); }
+  .jb-live { background:rgba(125,196,232,0.15); color:#7dc4e8; border:1px solid rgba(125,196,232,0.2); }
+  .jb-soon { background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.3); border:1px solid rgba(255,255,255,0.1); }
+
+  .j-controls { margin-top:1.2rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:space-between; }
+  .j-hint { font-size:0.75rem; color:var(--muted); }
+  .j-play { background:rgba(201,168,76,0.12); color:var(--gold2); border:1px solid rgba(201,168,76,0.2); padding:0.35rem 1rem; border-radius:20px; font-size:0.78rem; cursor:pointer; font-family:var(--sans); transition:background 0.2s; }
+  .j-play:hover { background:rgba(201,168,76,0.2); }
+
+  /* Service selector */
+  .svc-selector-title { font-family:var(--serif); font-size:1.6rem; font-weight:600; color:var(--white); margin-bottom:0.5rem; }
+  .svc-selector-sub { font-size:0.88rem; color:rgba(255,255,255,0.5); margin-bottom:1.8rem; line-height:1.6; }
+  .svc-tabs { display:flex; flex-direction:column; gap:0.75rem; }
+  .svc-tab { display:flex; align-items:center; gap:1rem; padding:0.9rem 1.1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; cursor:pointer; transition:all 0.2s; }
+  .svc-tab:hover { border-color:rgba(201,168,76,0.3); transform:translateX(4px); }
+  .svc-tab.sel { border-color:var(--gold); background:rgba(201,168,76,0.07); }
+  .svc-ico { font-size:1.4rem; width:36px; text-align:center; }
+  .svc-info { flex:1; }
+  .svc-nm { font-size:0.9rem; font-weight:500; color:var(--white); }
+  .svc-dt { font-size:0.76rem; color:var(--muted); margin-top:1px; }
+  .svc-pr { font-family:var(--serif); font-size:1rem; font-weight:600; color:var(--gold); }
+  .svc-chk { width:20px; height:20px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:0.6rem; transition:all 0.2s; }
+  .svc-tab.sel .svc-chk { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+
+  /* WHY */
+  .why-section { background:var(--cream); padding:6rem 5%; }
+  .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .why-features { display:flex; flex-direction:column; gap:1.5rem; margin-top:2.5rem; }
+  .feature { display:flex; gap:1.2rem; align-items:flex-start; padding:1.2rem 1.5rem; background:var(--white); border-radius:8px; border:1px solid var(--cream2); transition:box-shadow 0.2s; }
+  .feature:hover { box-shadow:0 4px 20px rgba(13,27,42,0.08); }
+  .feature-icon { width:44px; height:44px; min-width:44px; background:rgba(201,168,76,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+  .feature-title { font-size:0.95rem; font-weight:500; color:var(--navy); margin-bottom:0.3rem; }
+  .feature-text { font-size:0.85rem; color:#5A7080; line-height:1.6; }
+  .why-right { background:var(--navy); border-radius:12px; padding:3rem; position:relative; overflow:hidden; }
+  .why-right::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,76,0.12),transparent 70%); }
+  .testimonial-quote { font-family:var(--serif); font-size:1.2rem; color:var(--white); line-height:1.65; margin-bottom:2rem; position:relative; z-index:2; }
+  .testimonial-quote::before { content:'"'; font-size:5rem; color:rgba(201,168,76,0.2); position:absolute; top:-1.5rem; left:-0.5rem; font-family:var(--serif); line-height:1; z-index:-1; }
+  .t-author { display:flex; align-items:center; gap:1rem; position:relative; z-index:2; }
+  .t-av { width:44px; height:44px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:700; color:var(--navy); }
+  .t-nm { color:var(--white); font-size:0.9rem; font-weight:500; }
+  .t-rl { color:var(--muted); font-size:0.78rem; }
+  .t-st { color:var(--gold); font-size:0.85rem; margin-top:2px; }
+  .why-nums { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:2.5rem; background:rgba(255,255,255,0.08); border-radius:8px; overflow:hidden; position:relative; z-index:2; }
+  .wn { background:rgba(255,255,255,0.04); padding:1.2rem; }
+  .wn-v { font-family:var(--serif); font-size:1.6rem; font-weight:700; color:var(--gold); }
+  .wn-l { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+
+  /* BOOKING */
+  .booking-section { background:var(--gold); padding:5rem 5%; }
+  .booking-inner { max-width:680px; margin:0 auto; text-align:center; }
+  .booking-inner h2 { font-family:var(--serif); font-size:clamp(2rem,4vw,2.8rem); font-weight:700; color:var(--navy); margin-bottom:0.8rem; }
+  .booking-inner > p { font-size:1rem; color:rgba(13,27,42,0.7); margin-bottom:2rem; }
+  .booking-form { background:var(--white); border-radius:12px; padding:2rem; box-shadow:0 20px 60px rgba(13,27,42,0.15); text-align:left; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:0.4rem; }
+  .form-group.full { grid-column:1/-1; }
+  .form-label { font-size:0.76rem; font-weight:500; color:var(--text); text-transform:uppercase; letter-spacing:0.06em; }
+  .form-input, .form-select { padding:0.75rem 1rem; border:1.5px solid var(--cream2); border-radius:6px; font-family:var(--sans); font-size:0.92rem; color:var(--text); background:var(--cream); outline:none; transition:border-color 0.2s; width:100%; }
+  .form-input:focus, .form-select:focus { border-color:var(--gold); background:var(--white); }
+  .form-submit { width:100%; padding:1rem; background:var(--navy); color:var(--white); border:none; border-radius:6px; font-family:var(--sans); font-size:1rem; font-weight:500; cursor:pointer; transition:background 0.2s,transform 0.15s; margin-top:0.5rem; display:flex; align-items:center; justify-content:center; gap:0.5rem; }
+  .form-submit:hover { background:var(--steel); transform:translateY(-2px); }
+  .divider { display:flex; align-items:center; gap:1rem; margin:1rem 0; }
+  .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--cream2); }
+  .divider span { font-size:0.78rem; color:#8A9BB0; }
+  .wa-btn { display:flex; align-items:center; justify-content:center; gap:0.6rem; width:100%; padding:0.85rem; background:#25D366; color:#fff; border:none; border-radius:6px; font-family:var(--sans); font-size:0.95rem; font-weight:500; cursor:pointer; transition:background 0.2s,transform 0.15s; text-decoration:none; }
+  .wa-btn:hover { background:#1ebe5d; transform:translateY(-2px); }
+  .form-note { text-align:center; font-size:0.76rem; color:#8A9BB0; margin-top:0.8rem; }
+  .success-box { display:none; text-align:center; padding:2rem 0; }
+  .success-box .s-icon { font-size:3rem; margin-bottom:1rem; }
+  .success-box .s-title { font-family:var(--serif); font-size:1.5rem; color:var(--navy); font-weight:600; margin-bottom:0.5rem; }
+  .success-box .s-text { font-size:0.9rem; color:#5A7080; line-height:1.7; }
+
+  /* FOOTER */
+  footer { background:var(--navy); padding:3rem 5%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; border-top:1px solid rgba(255,255,255,0.06); }
+  .footer-logo { font-family:var(--serif); font-size:1.3rem; font-weight:700; color:var(--white); }
+  .footer-logo span { color:var(--gold); }
+  .footer-links { display:flex; gap:2rem; }
+  .footer-links a { color:var(--muted); text-decoration:none; font-size:0.85rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-copy { color:var(--muted); font-size:0.8rem; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+  @keyframes fadeIn { from{opacity:0;}to{opacity:1;} }
+
+  @media(max-width:900px) {
+    .hero{grid-template-columns:1fr;padding-top:6rem;}
+    .hero-right{display:none;}
+    .how-grid{grid-template-columns:1fr 1fr;}
+    .step-conn{display:none;}
+    .services-grid,.tracking-grid,.why-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Fresh<span>Press</span></div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#services">Services</a>
+    <a href="#tracking">Live tracking</a>
+    <a href="#booking" class="nav-cta">Book Pickup</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">On-demand ironing &amp; dry cleaning</div>
+    <h1>Your clothes,<br><em>perfectly pressed</em><br>— delivered back.</h1>
+    <p class="hero-desc">We pick up your garments, iron and dry clean them with professional care, and return them fresh to your door. No queues. No trips. Just spotless results.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book a Pickup ↗</a>
+      <a href="#tracking" class="btn-outline">See live tracking</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-number">24h</div><div class="stat-label">Turnaround</div></div>
+      <div><div class="stat-number">50k+</div><div class="stat-label">Garments served</div></div>
+      <div><div class="stat-number">4.9★</div><div class="stat-label">Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="visual-top">
+        <div class="visual-avatar">R</div>
+        <div><div class="visual-name">Rahul M. — Your agent</div><div class="visual-role">FreshPress delivery partner</div></div>
+        <div class="visual-badge">● On the way</div>
+      </div>
+      <div class="visual-body">
+        <div class="track-title">Order #FP-2841 · Live status</div>
+        <div class="prog-bar"><div class="prog-fill"></div></div>
+        <div class="vsteps">
+          <div class="vstep"><div class="vstep-left"><div class="vstep-dot vd-done">✓</div><div class="vstep-line vl-done"></div></div><div class="vstep-info"><div class="vi-name">Picked up from you</div><div class="vi-time">Today, 2:30 PM</div></div></div>
+          <div class="vstep"><div class="vstep-left"><div class="vstep-dot vd-done">✓</div><div class="vstep-line vl-done"></div></div><div class="vstep-info"><div class="vi-name">At facility · checked in</div><div class="vi-time">Today, 3:15 PM</div></div></div>
+          <div class="vstep"><div class="vstep-left"><div class="vstep-dot vd-now">✨</div><div class="vstep-line vl-pending"></div></div><div class="vstep-info"><div class="vi-name">Being pressed &amp; cleaned</div><div class="vi-live">● In progress now</div></div></div>
+          <div class="vstep"><div class="vstep-left"><div class="vstep-dot vd-pending">🏠</div></div><div class="vstep-info"><div class="vi-name dim">Delivered to your door</div><div class="vi-time">Est. tomorrow 10 AM</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-label">Process</div>
+  <h2 class="section-title">Fresh clothes in 4 simple steps</h2>
+  <p class="section-desc">From booking to doorstep delivery — no hassle, no waiting, no compromise on quality.</p>
+  <div class="how-grid">
+    <div class="step-block"><div class="step-num">01</div><span class="step-icon">📱</span><div class="step-name">Book online</div><p class="step-text">Schedule your pickup in 60 seconds. Choose your time slot — morning or evening.</p><div class="step-conn">→</div></div>
+    <div class="step-block"><div class="step-num">02</div><span class="step-icon">🛵</span><div class="step-name">We pick up</div><p class="step-text">Our uniformed agent arrives at your door at the scheduled time to collect your garments.</p><div class="step-conn">→</div></div>
+    <div class="step-block"><div class="step-num">03</div><span class="step-icon">✨</span><div class="step-name">Expert care</div><p class="step-text">Garments are professionally ironed or dry cleaned at our facility to the highest standard.</p><div class="step-conn">→</div></div>
+    <div class="step-block"><div class="step-num">04</div><span class="step-icon">🏠</span><div class="step-name">Delivered back</div><p class="step-text">Your freshly pressed clothes are delivered back, neatly packaged, within 24 hours.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-label">What we offer</div>
+  <h2 class="section-title">Professional services,<br>doorstep convenience</h2>
+  <p class="section-desc">Every garment treated with the care it deserves.</p>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">👔</span><div class="service-name">Ironing &amp; Pressing</div><p class="service-desc">Crisp, wrinkle-free results on shirts, trousers, sarees, kurtas, and formal wear — steam pressed to perfection.</p><div class="service-price">₹15 <span>per piece</span></div></div>
+    <div class="service-card"><span class="service-icon">🧴</span><div class="service-name">Dry Cleaning</div><p class="service-desc">Solvent-based deep cleaning for suits, blazers, delicate fabrics and heavily soiled garments. Stain-free guaranteed.</p><div class="service-price">₹199 <span>per piece</span></div></div>
+    <div class="service-card"><span class="service-icon">🧺</span><div class="service-name">Wash &amp; Fold</div><p class="service-desc">Full laundry cycle — washed, dried, and neatly folded. Ideal for everyday clothing and household linen.</p><div class="service-price">₹79 <span>per kg</span></div></div>
+    <div class="service-card"><span class="service-icon">🥼</span><div class="service-name">Premium Fabrics</div><p class="service-desc">Silk, wool, linen, and designer garments handled by specialist technicians with dedicated care protocols.</p><div class="service-price">₹299 <span>per piece</span></div></div>
+    <div class="service-card"><span class="service-icon">🛏️</span><div class="service-name">Household Linen</div><p class="service-desc">Bed sheets, curtains, sofa covers and tablecloths — freshened up and returned looking brand new.</p><div class="service-price">₹49 <span>per piece</span></div></div>
+    <div class="service-card"><span class="service-icon">⚡</span><div class="service-name">Express Service</div><p class="service-desc">Need it faster? Our express lane delivers your garments back within 6 hours for urgent occasions.</p><div class="service-price">₹49 <span>express fee</span></div></div>
+  </div>
+</section>
+
+<!-- LIVE TRACKING DEMO -->
+<section class="tracking-section" id="tracking">
+  <div class="section-label">Live tracking</div>
+  <h2 class="section-title" style="color:var(--white);">Know exactly where<br>your clothes are</h2>
+  <p class="section-desc" style="color:rgba(255,255,255,0.5);">Real-time updates from the moment we pick up until delivery at your door.</p>
+
+  <div class="tracking-grid">
+
+    <!-- Animated journey tracker -->
+    <div>
+      <div class="journey-box">
+        <div class="j-header">
+          <span class="j-order" id="jorder">Order #FP-2841</span>
+          <span class="j-pct" id="jpct">60% complete</span>
+        </div>
+        <div class="j-progbar">
+          <div class="j-progfill" id="jprog" style="width:60%"></div>
+        </div>
+
+        <div class="j-stages" id="jstages">
+
+          <div class="j-stage" data-step="0" onclick="goStep(0)">
+            <div class="j-lft">
+              <div class="j-dot jd-done" id="dot0">✓</div>
+              <div class="j-ln jln-done" id="ln0"></div>
+            </div>
+            <div class="j-rgt">
+              <div class="j-name" id="nm0">Pickup scheduled</div>
+              <div class="j-sub">Agent Rahul M. assigned to your order</div>
+              <div class="j-tm">Today, 2:00 PM</div>
+              <span class="j-badge jb-done">Completed</span>
+            </div>
+          </div>
+
+          <div class="j-stage" data-step="1" onclick="goStep(1)">
+            <div class="j-lft">
+              <div class="j-dot jd-done" id="dot1">✓</div>
+              <div class="j-ln jln-done" id="ln1"></div>
+            </div>
+            <div class="j-rgt">
+              <div class="j-name" id="nm1">Garments collected</div>
+              <div class="j-sub">3 shirts, 2 trousers collected from your door</div>
+              <div class="j-tm">Today, 2:30 PM</div>
+              <span class="j-badge jb-done">Completed</span>
+            </div>
+          </div>
+
+          <div class="j-stage j-active" data-step="2" onclick="goStep(2)">
+            <div class="j-lft">
+              <div class="j-dot jd-now" id="dot2">✨</div>
+              <div class="j-ln jln-empty" id="ln2"></div>
+            </div>
+            <div class="j-rgt">
+              <div class="j-name" id="nm2">Being cleaned &amp; pressed</div>
+              <div class="j-sub">Steam ironing underway at our facility</div>
+              <div class="j-live-dot">● Happening right now</div>
+              <span class="j-badge jb-live">Live</span>
+            </div>
+          </div>
+
+          <div class="j-stage" data-step="3" onclick="goStep(3)">
+            <div class="j-lft">
+              <div class="j-dot jd-soon" id="dot3">🛵</div>
+              <div class="j-ln jln-empty" id="ln3"></div>
+            </div>
+            <div class="j-rgt">
+              <div class="j-name j-dim" id="nm3">Out for delivery</div>
+              <div class="j-sub">Packaged and heading to you</div>
+              <span class="j-badge jb-soon">Upcoming</span>
+            </div>
+          </div>
+
+          <div class="j-stage" data-step="4" onclick="goStep(4)">
+            <div class="j-lft">
+              <div class="j-dot jd-soon" id="dot4">🏠</div>
+            </div>
+            <div class="j-rgt">
+              <div class="j-name j-dim" id="nm4">Delivered to your door</div>
+              <div class="j-sub">Estimated tomorrow, 10:00 AM</div>
+              <span class="j-badge jb-soon">Tomorrow</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="j-controls">
+          <span class="j-hint">Tap any step or press auto-play</span>
+          <button class="j-play" id="playBtn" onclick="autoPlay()">▶ Auto-play</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service selector -->
+    <div>
+      <div class="svc-selector-title">Choose your service</div>
+      <div class="svc-selector-sub">Select what you need — we handle the rest. All services include free pickup and delivery within city limits.</div>
+      <div class="svc-tabs">
+        <div class="svc-tab sel" onclick="pickSvc(this)"><div class="svc-ico">👔</div><div class="svc-info"><div class="svc-nm">Ironing &amp; Pressing</div><div class="svc-dt">Shirts, trousers, sarees · 24h</div></div><div class="svc-pr">₹15</div><div class="svc-chk">✓</div></div>
+        <div class="svc-tab" onclick="pickSvc(this)"><div class="svc-ico">🧴</div><div class="svc-info"><div class="svc-nm">Dry Cleaning</div><div class="svc-dt">Suits, blazers, delicates · 48h</div></div><div class="svc-pr">₹199</div><div class="svc-chk">✓</div></div>
+        <div class="svc-tab" onclick="pickSvc(this)"><div class="svc-ico">🧺</div><div class="svc-info"><div class="svc-nm">Wash &amp; Fold</div><div class="svc-dt">Everyday clothes, linen · 24h</div></div><div class="svc-pr">₹79/kg</div><div class="svc-chk">✓</div></div>
+        <div class="svc-tab" onclick="pickSvc(this)"><div class="svc-ico">⚡</div><div class="svc-info"><div class="svc-nm">Express (6 hours)</div><div class="svc-dt">Any service, same-day return</div></div><div class="svc-pr">+₹49</div><div class="svc-chk">✓</div></div>
+      </div>
+      <a href="#booking" class="btn-primary" style="display:flex;margin-top:1.5rem;justify-content:center;">Book this service ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Why FreshPress</div>
+      <h2 class="section-title">Built for busy professionals</h2>
+      <p class="section-desc">We know your time is valuable. Every part of our service is designed to be invisible — until your clothes arrive perfect.</p>
+      <div class="why-features">
+        <div class="feature"><div class="feature-icon">🕐</div><div><div class="feature-title">Flexible scheduling</div><p class="feature-text">Pickup slots from 7 AM to 10 PM, 7 days a week. Book same-day or in advance.</p></div></div>
+        <div class="feature"><div class="feature-icon">📍</div><div><div class="feature-title">Live order tracking</div><p class="feature-text">Track your garments from pickup to delivery in real time. Full transparency, always.</p></div></div>
+        <div class="feature"><div class="feature-icon">🛡️</div><div><div class="feature-title">Damage-free guarantee</div><p class="feature-text">In the rare event of damage, we compensate fully — no questions asked.</p></div></div>
+        <div class="feature"><div class="feature-icon">💳</div><div><div class="feature-title">Pay only on delivery</div><p class="feature-text">No upfront payment. UPI, card, or cash accepted after you receive your clothes.</p></div></div>
+      </div>
+    </div>
+    <div class="why-right">
+      <p class="testimonial-quote">"FreshPress has completely changed my mornings. My suits come back looking sharper than any dry cleaner I've used. The pickup is always on time."</p>
+      <div class="t-author">
+        <div class="t-av">A</div>
+        <div><div class="t-nm">Ananya Krishnan</div><div class="t-rl">Senior Manager, Hyderabad</div><div class="t-st">★★★★★</div></div>
+      </div>
+      <div class="why-nums">
+        <div class="wn"><div class="wn-v">24h</div><div class="wn-l">Standard turnaround</div></div>
+        <div class="wn"><div class="wn-v">6h</div><div class="wn-l">Express option</div></div>
+        <div class="wn"><div class="wn-v">98%</div><div class="wn-l">On-time delivery</div></div>
+        <div class="wn"><div class="wn-v">4.9</div><div class="wn-l">Avg rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <h2>Book your first pickup</h2>
+    <p>Fill in your details — we confirm your slot via WhatsApp in 10 minutes. First order gets ₹100 off!</p>
+    <div class="booking-form">
+      <div id="form-content">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full name</label><input class="form-input" id="f-name" type="text" placeholder="Ravi Kumar"></div>
+          <div class="form-group"><label class="form-label">Mobile number</label><input class="form-input" id="f-phone" type="tel" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Service needed</label>
+            <select class="form-select" id="f-service">
+              <option value="">Select a service</option>
+              <option>Ironing &amp; Pressing</option>
+              <option>Dry Cleaning</option>
+              <option>Wash &amp; Fold</option>
+              <option>Premium Fabrics</option>
+              <option>Express Service (6 hrs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pickup slot</label>
+            <select class="form-select" id="f-time">
+              <option value="">Choose a time slot</option>
+              <option>Today, 6–8 PM</option>
+              <option>Tomorrow, 8–10 AM</option>
+              <option>Tomorrow, 12–2 PM</option>
+              <option>Tomorrow, 6–8 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full"><label class="form-label">Pickup address</label><input class="form-input" id="f-address" type="text" placeholder="Flat 4B, Sunshine Apartments, MG Road, Hyderabad"></div>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Confirm Booking — Get ₹100 Off ↗</button>
+        <div class="divider"><span>or book instantly</span></div>
+        <button class="wa-btn" onclick="openWhatsApp()">💬 WhatsApp us directly</button>
+        <p class="form-note">🔒 Your details are safe with us. We only use them to confirm your booking.</p>
+      </div>
+      <div class="success-box" id="success-box">
+        <div class="s-icon">🎉</div>
+        <div class="s-title">Booking confirmed!</div>
+        <p class="s-text">Your request has been sent. Our team will WhatsApp you within 10 minutes to confirm your pickup slot.<br><br><strong>Please check your WhatsApp now!</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fresh<span>Press</span></div>
+  <div class="footer-links">
+    <a href="#how">How it works</a>
+    <a href="#services">Services</a>
+    <a href="#tracking">Tracking</a>
+    <a href="#booking">Book now</a>
+  </div>
+  <div class="footer-copy">© 2025 FreshPress. All rights reserved.</div>
+</footer>
+
+<script>
+// ── LIVE TRACKING ──
+const STEPS = [
+  { pct:20, label:'Order placed' },
+  { pct:40, label:'Garments collected' },
+  { pct:60, label:'Being cleaned & pressed' },
+  { pct:80, label:'Out for delivery' },
+  { pct:100, label:'Delivered ✓' }
+];
+const ICONS = ['📱','🛵','✨','🛵','🏠'];
+let cur = 2, autoTimer = null;
+
+function goStep(n) {
+  cur = n;
+  for(let i = 0; i < 5; i++) {
+    const dot = document.getElementById('dot'+i);
+    const ln  = document.getElementById('ln'+i);
+    const nm  = document.getElementById('nm'+i);
+    const stage = document.querySelector('.j-stage[data-step="'+i+'"]');
+    if(!dot) continue;
+
+    if(i < n) {
+      dot.className = 'j-dot jd-done'; dot.textContent = '✓';
+    } else if(i === n) {
+      dot.className = 'j-dot jd-now'; dot.textContent = ICONS[i];
+    } else {
+      dot.className = 'j-dot jd-soon'; dot.textContent = ICONS[i];
+    }
+
+    if(ln) ln.className = i < n ? 'j-ln jln-done' : 'j-ln jln-empty';
+    if(nm) nm.className = i <= n ? 'j-name' : 'j-name j-dim';
+    if(stage) stage.classList.toggle('j-active', i === n);
+  }
+  document.getElementById('jprog').style.width = STEPS[n].pct + '%';
+  document.getElementById('jpct').textContent = STEPS[n].pct + '% complete';
+}
+
+function autoPlay() {
+  clearInterval(autoTimer);
+  let s = 0; goStep(s);
+  const btn = document.getElementById('playBtn');
+  btn.textContent = '⏹ Stop';
+  autoTimer = setInterval(() => {
+    s++;
+    if(s > 4) { clearInterval(autoTimer); btn.textContent = '▶ Auto-play'; return; }
+    goStep(s);
+  }, 1300);
+}
+// reset button after manual click
+document.getElementById('playBtn').addEventListener('click', function(){});
+
+// ── SERVICE TABS ──
+function pickSvc(el) {
+  document.querySelectorAll('.svc-tab').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ── BOOKING FORM ──
+// ⚠️  IMPORTANT: Replace 919876543210 with YOUR actual WhatsApp number (country code + number, no spaces or +)
+const YOUR_WA = '916300386343';
+
+function buildMsg() {
+  const name    = document.getElementById('f-name').value.trim() || 'Not provided';
+  const phone   = document.getElementById('f-phone').value.trim() || 'Not provided';
+  const service = document.getElementById('f-service').value || 'Not selected';
+  const slot    = document.getElementById('f-time').value || 'Not selected';
+  const address = document.getElementById('f-address').value.trim() || 'Not provided';
+  return `🧺 *New FreshPress Booking!*\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n🧴 Service: ${service}\n🕐 Slot: ${slot}\n📍 Address: ${address}\n\nPlease confirm this booking.`;
+}
+
+function submitForm() {
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const service = document.getElementById('f-service').value;
+  const slot    = document.getElementById('f-time').value;
+  const address = document.getElementById('f-address').value.trim();
+
+  if(!name || !phone || !service || !slot || !address) {
+    alert('Please fill in all fields to confirm your booking.');
+    return;
+  }
+
+  const url = `https://wa.me/${YOUR_WA}?text=${encodeURIComponent(buildMsg())}`;
+  window.open(url, '_blank');
+
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('success-box').style.display = 'block';
+}
+
+function openWhatsApp() {
+  const url = `https://wa.me/${YOUR_WA}?text=${encodeURIComponent(buildMsg())}`;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
